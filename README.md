@@ -28,17 +28,21 @@ Open http://localhost:8080
 
 ### Bundled ClickHouse version
 
-The image bundles a ClickHouse server, pinned to `latest` by default. Choose a
+The image bundles a ClickHouse server, `latest-ubuntu` by default. Choose a
 specific version at **build time** with the `CH_VERSION` build argument (it maps
 to the `clickhouse/clickhouse-server:<tag>` image tag):
 
 ```bash
 # docker build
-docker build --build-arg CH_VERSION=24.3 -t rowbinary-explorer .
+docker build --build-arg CH_VERSION=26.8 -t rowbinary-explorer .
 
 # docker compose
-CH_VERSION=24.3 docker compose build
+CH_VERSION=26.8 docker compose build
 ```
+
+For ClickHouse 26.12 and later, use a tag with the `-ubuntu` suffix, for example
+`26.12-ubuntu`. The tags without a suffix have no shell or package manager, so
+the build fails. Earlier versions have no `-ubuntu` tags.
 
 The version is baked into the image — rebuild to change it.
 

@@ -112,6 +112,7 @@ docs/
 docker/
 ├── nginx.conf.template   # Proxies /clickhouse + /capture; proxy user templated from READONLY
 ├── users.xml             # viewer (read-only) + writer (read-write) users/profiles
+├── start-clickhouse.sh   # Starts ClickHouse with the entrypoint of the base image
 ├── start-nginx.sh        # Renders nginx.conf from the template (picks viewer/writer)
 ├── start-capture.sh      # Starts the native-protocol capture server (picks viewer/writer)
 └── supervisord.conf      # Runs ClickHouse + capture server + nginx together
