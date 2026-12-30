@@ -81,8 +81,8 @@
   transition: background-color 0.15s;
 }
 
-.resize-handle:hover,
-.resize-handle[data-resize-handle-active] {
+.resize-handle[data-separator='hover'],
+.resize-handle[data-separator='active'] {
   background: var(--accent-color);
 }
 
@@ -93,8 +93,8 @@
   cursor: row-resize;
 }
 
-.resize-handle-horizontal:hover,
-.resize-handle-horizontal[data-resize-handle-active] {
+.resize-handle-horizontal[data-separator='hover'],
+.resize-handle-horizontal[data-separator='active'] {
   background: var(--accent-color);
 }
 

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
+import { Group, Panel, Separator, useDefaultLayout } from 'react-resizable-panels';
 import { HexViewer } from './HexViewer/HexViewer';
 import { AstTree } from './AstTree/AstTree';
 import { QueryInput } from './QueryInput';
@@ -17,6 +17,8 @@ function App() {
   const setQuery = useStore((s) => s.setQuery);
   const setFormat = useStore((s) => s.setFormat);
   const setNativeProtocolVersion = useStore((s) => s.setNativeProtocolVersion);
+  const verticalLayout = useDefaultLayout({ id: 'vertical-panels' });
+  const mainLayout = useDefaultLayout({ id: 'main-panels' });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -55,17 +57,26 @@ function App() {
         <h1 className="app-title">ClickHouse Format Explorer</h1>
       </header>
 
-      <PanelGroup direction="vertical" autoSaveId="vertical-panels" className="app-body">
-        <Panel defaultSize={20} minSize={10} maxSize={50}>
+      <Group
+        orientation="vertical"
+        className="app-body"
+        defaultLayout={verticalLayout.defaultLayout}
+        onLayoutChanged={verticalLayout.onLayoutChanged}
+      >
+        <Panel id="query" defaultSize="20%" minSize="10%" maxSize="50%">
           <div className="app-query">
             <QueryInput />
           </div>
         </Panel>
-        <PanelResizeHandle className="resize-handle-horizontal" />
-        <Panel defaultSize={80} minSize={30}>
+        <Separator className="resize-handle-horizontal" />
+        <Panel id="main" defaultSize="80%" minSize="30%">
           <main className="app-main">
-            <PanelGroup direction="horizontal" autoSaveId="main-panels">
-              <Panel defaultSize={50} minSize={20}>
+            <Group
+              orientation="horizontal"
+              defaultLayout={mainLayout.defaultLayout}
+              onLayoutChanged={mainLayout.onLayoutChanged}
+            >
+              <Panel id="hex" defaultSize="50%" minSize="20%">
                 <div className="panel-container">
                   <div className="panel-header">Hex View</div>
                   <div className="panel-content">
@@ -73,8 +84,8 @@ function App() {
                   </div>
                 </div>
               </Panel>
-              <PanelResizeHandle className="resize-handle" />
-              <Panel defaultSize={50} minSize={20}>
+              <Separator className="resize-handle" />
+              <Panel id="ast" defaultSize="50%" minSize="20%">
                 <div className="panel-container">
                   <div className="panel-header">AST Tree</div>
                   <div className="panel-content">
@@ -82,10 +93,10 @@ function App() {
                   </div>
                 </div>
               </Panel>
-            </PanelGroup>
+            </Group>
           </main>
         </Panel>
-      </PanelGroup>
+      </Group>
     </div>
   );
 }
