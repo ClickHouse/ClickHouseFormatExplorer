@@ -46,3 +46,15 @@ jobs:
         with:
           name: playwright-traces
           path: test-results/
+
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build --pull -t rowbinary-explorer .
+
+      - name: Smoke test image
+        run: scripts/docker-smoke.sh rowbinary-explorer

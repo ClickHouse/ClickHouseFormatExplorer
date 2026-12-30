@@ -115,8 +115,8 @@ or `--help --json`) once `query`/`proxy` add a multi-command contract.
   full reference of all commands, options, settings, and defaults.
 
 ## 2. Docker — configurable server version (item 2)
-- `ARG CH_VERSION=latest` → `FROM clickhouse/clickhouse-server:${CH_VERSION}`.
-- Surfaced through docker-compose, e.g. `CH_VERSION=24.3 docker compose build`.
+- `ARG CH_VERSION=latest-ubuntu` → `FROM clickhouse/clickhouse-server:${CH_VERSION}`.
+- Surfaced through docker-compose, e.g. `CH_VERSION=26.8 docker compose build`.
 - Version is baked at **build time** (no runtime/CI-matrix publishing for now).
 
 ## 3. Configurable TCP/native protocol version — **dropped**
